@@ -332,16 +332,11 @@ def test_vordatierte_beitraege_erscheinen_erst_an_ihrem_tag(tmp_path, monkeypatc
     assert mastodon.faellige_dateien(tmp_path, dt.date(2026, 11, 30), zuordnung) == []
 
 
-def test_newsletter_html_mit_vollen_adressen(tmp_path):
+
+def test_newsletter_terminliste(tmp_path):
     import newsletter
-    datei = tmp_path / "docs/blog/posts/2026/nl.md"
-    write(datei, "---\ntitle: Ausgabe\ndate:\n  created: '2026-12-01'\nslug: ausgabe\n"
-                 "bild: assets/bilder/newsletter/kclo-eule.png\n---\n\n# Ausgabe\n\nAnriss.\n\n<!-- more -->\n\n"
-                 "## Thema\n\n[Termin](/event/x/) und [Seite](../../../edmod.md) "
-                 "[Knopf](https://pretix.eu/x){ .cg-button }\n\n![Bild](/wp-content/uploads/a.png)\n")
-    ziel = newsletter.html_export(datei, tmp_path)
-    h = ziel.read_text(encoding="utf-8")
-    assert 'src="https://cogneon.de/assets/bilder/newsletter/kclo-eule.png"' in h
-    assert 'href="https://cogneon.de/event/x/"' in h and 'href="https://cogneon.de/edmod/"' in h
-    assert 'src="https://cogneon.de/wp-content/uploads/a.png"' in h
-    assert "<!-- more -->" not in h and ".cg-button" not in h and "https://cogneon.de/2026/12/01/ausgabe/" in h
+    write(tmp_path / "docs/event/treff.md", "---\ntitle: Treff\nbeginn: 2026-12-03 10:00\nende: 2026-12-03 11:00\n"
+                                             "online: true\nhashtag: treff26\n---\nText\n")
+    write(tmp_path / "docs/event/alt.md", "---\ntitle: Alt\nbeginn: 2026-01-03 10:00\nende: 2026-01-03 11:00\n---\n")
+    assert newsletter.termine(tmp_path, dt.date(2026, 11, 30)) == \
+        "- **03.12.2026** – [Treff](/event/treff/), online (#treff26)"

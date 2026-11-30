@@ -41,6 +41,6 @@ Text.
 
 Im Folgenden findet Ihr eine Liste von Veranstaltungen, die ich Euch gerne ans Herz legen möchte (weitere Termine [auf cogneon.de](/events/) und im [Community-Kalender auf CONNECT](https://community.cogneon.de)). Wer über Termine per Email informiert werden möchte, kann einfach unserer [Gruppe auf meetup.com](https://www.meetup.com/cogneon/) beitreten.
 
-<!-- Liste einfügen: VS Code > Aufgabe "Newsletter: Termine" (oder python3 scripts/newsletter.py termine) -->
+<!-- Liste einfügen: VS Code > Aufgabe "Newsletter: Termine" (oder python3 scripts/newsletter.py) -->
 
 *P.S.: mit (\*) markierte Links sind Affiliate-Links.*

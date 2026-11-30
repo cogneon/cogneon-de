@@ -22,7 +22,7 @@ Stand: Aufbau und Test. Die Live-Website läuft weiter auf WordPress, bis der Um
 | `scripts/build_htaccess.py` | erzeugt `site/.htaccess`: Weiterleitungen aus `migration/redirects*.map` und Server-Regeln |
 | `scripts/wp_export.py` | wiederholbarer Export aus WordPress |
 | `scripts/check_urls.py` | prüft, ob alle alten URLs erreichbar bleiben |
-| `scripts/newsletter.py` | Newsletter: Terminliste und HTML für LinkedIn/Ionos |
+| `scripts/newsletter.py` | Newsletter: kommende Termine als Liste |
 | `scripts/build_social.py` | Vorschaubilder und Beschreibungen fürs Teilen (`docs/assets/social/`) |
 | `scripts/mastodon.py` | kündigt neue Beiträge und Termine auf Mastodon an (im Deploy) |
 | `scripts/check_umzug.py` | spielt die Weiterleitungen der `.htaccess` gegen `site/` durch: alte WordPress-Adressen und interne Links, Bericht `migration/umzug-check.md` |
@@ -428,16 +428,14 @@ Jeder Newsletter ist ein Blogbeitrag in der Kategorie "Keep Calm & Learn On".
    Kategorie, Gruß und Aufbau sind vorbereitet. Cover im Feld "Cover" wählen
    (5 Grafiken unter `docs/assets/bilder/newsletter/`), thematische Tags setzen.
    Datum = Versandtag; vordatiert erscheint der Beitrag erst an dem Tag.
-2. **Termine:** VS Code > Aufgabe "Newsletter: Termine" gibt die kommenden
+2. **Termine:** VS Code > Aufgabe "Newsletter: Termine" (oder
+   `python3 scripts/newsletter.py`) gibt die kommenden
    Termine als fertige Liste aus; unter "## Termine" einfügen.
 3. **Veröffentlichen:** committen, PR, mergen. Der Beitrag wird auf Mastodon
    und Bluesky angekündigt.
-4. **LinkedIn und Ionos:** Newsletter-Datei in VS Code öffnen, Aufgabe
-   "Newsletter: HTML erzeugen". Sie schreibt `newsletter-export/<slug>.html`
-   und öffnet sie im Browser. LinkedIn: dort alles markieren, kopieren,
-   einfügen. Ionos: die Datei im Editor öffnen, Quelltext in den HTML-Baustein.
-   Alle Links und Bilder zeigen auf cogneon.de; Bilder erscheinen erst nach
-   dem Veröffentlichen. Ein Hinweis warnt vor Tracking-Links aus alten Mailings.
+4. **LinkedIn und Ionos:** nach dem Veröffentlichen den Text auf cogneon.de
+   vom Anreißer bis zu den Terminen markieren, kopieren und einfügen (nicht
+   aus `zensical serve`: dort zeigen Links und Bilder auf localhost).
 
 ## Teilen in sozialen Netzwerken
 

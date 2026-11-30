@@ -25,16 +25,7 @@
       // Kommende Termine als Liste für den Abschnitt "## Termine" im Newsletter.
       "label": "Newsletter: Termine",
       "type": "shell",
-      "command": "python3 scripts/newsletter.py termine",
-      "problemMatcher": [],
-      "presentation": { "reveal": "always", "panel": "dedicated" }
-    },
-    {
-      // Den gerade geöffneten Newsletter als HTML für LinkedIn und Ionos
-      // (newsletter-export/<slug>.html) und im Browser öffnen.
-      "label": "Newsletter: HTML erzeugen",
-      "type": "shell",
-      "command": "python3 scripts/newsletter.py html \"${file}\" --oeffnen",
+      "command": "python3 scripts/newsletter.py",
       "problemMatcher": [],
       "presentation": { "reveal": "always", "panel": "dedicated" }
     },
