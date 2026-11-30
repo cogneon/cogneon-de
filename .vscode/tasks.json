@@ -22,6 +22,15 @@
       "presentation": { "reveal": "always", "panel": "dedicated" }
     },
     {
+      // Neuen Newsletter anlegen: fragt Titel und Versanddatum, legt die Datei
+      // im Jahresordner an (Vorlage + aktuelle Terminliste) und öffnet sie.
+      "label": "Neuer Newsletter",
+      "type": "shell",
+      "command": "f=$(python3 scripts/newsletter.py --neu \"${input:nl_titel}\" --datum \"${input:nl_datum}\") && echo \"$f\" && (code -r \"$f\" 2>/dev/null || true)",
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    },
+    {
       // Kommende Termine als Liste für den Abschnitt "## Termine" im Newsletter.
       "label": "Newsletter: Termine",
       "type": "shell",
@@ -37,6 +46,16 @@
     }
   ],
   "inputs": [
+    {
+      "id": "nl_titel",
+      "type": "promptString",
+      "description": "Titel des Newsletters"
+    },
+    {
+      "id": "nl_datum",
+      "type": "promptString",
+      "description": "Versanddatum JJJJ-MM-TT"
+    },
     {
       "id": "stichtag",
       "type": "promptString",
