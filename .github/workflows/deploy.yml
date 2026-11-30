@@ -2,25 +2,30 @@ name: Veröffentlichen
 
 # Baut die Website und lädt sie per SFTP auf den Webspace (Ionos).
 #   - bei jedem Merge nach main
-#   - jeden Abend (22:17 MEZ): öffnet das nächste Türchen des Adventskalenders
-#     (gilt ab 18 Uhr als Folgetag, siehe ADVENT_VORLAUF in build_data.py);
-#     GitHub verzögert geplante Läufe oft um Stunden
-#   - jeden Morgen, damit vergangene Termine ins Archiv wandern und
-#     Highlights mit Ablaufdatum verschwinden
-#   - von Hand: Actions -> Veröffentlichen -> Run workflow
+#   - mehrmals täglich (Zeiten unten): Adventstürchen, vordatierte Beiträge,
+#     vergangene Termine ins Archiv, Highlights mit Ablaufdatum
+#   - von Hand: Actions -> Veröffentlichen -> Run workflow (mit Haken
+#     "ankuendigen" werden heute erschienene Beiträge angekündigt)
 # Zugangsdaten stehen als Secrets im Repository: SFTP_HOST, SFTP_USER,
 # SFTP_PASSWORD, SFTP_PATH (Zielordner auf dem Webspace).
 
 on:
   push:
     branches: [main]
+  # GitHub startet geplante Läufe oft Stunden zu spät oder lässt sie aus,
+  # deshalb mehrere über den Tag verteilt (Zeiten UTC, MEZ = UTC+1).
   schedule:
-    - cron: "17 21 * * *"
-    - cron: "23 3 * * *"
-    # Morgens (07:37 bzw. im Sommer 08:37 Uhr): vordatierte Beiträge, die heute
-    # erschienen sind, auf Mastodon und Bluesky ankündigen.
-    - cron: "37 6 * * *"
+    - cron: "13 17 * * *"   # 18:13 MEZ: Adventstürchen des Folgetags öffnen
+    - cron: "17 21 * * *"   # 22:17 MEZ: dito, falls der erste Lauf ausfiel
+    - cron: "23 3 * * *"    # 04:23 MEZ: vordatierte Beiträge erscheinen, Termine ins Archiv
+    - cron: "37 6 * * *"    # 07:37 MEZ: vordatierte Beiträge ankündigen
+    - cron: "43 10 * * *"   # 11:43 MEZ: dito, falls der Morgenlauf ausfiel
   workflow_dispatch:
+    inputs:
+      ankuendigen:
+        description: "Heute erschienene Beiträge auf Mastodon/Bluesky ankündigen (falls noch nicht geschehen)"
+        type: boolean
+        default: false
 
 permissions:
   # write: der Mastodon-Schritt merkt sich im Branch daten/mastodon, welcher Toot
@@ -111,7 +116,9 @@ jobs:
       # Welcher Beitrag zu welchem Post gehört, steht im Branch daten/mastodon
       # (mastodon.json, bluesky.json). Ein Fehler hier stoppt nichts.
       - name: Auf Mastodon und Bluesky ankündigen
-        if: github.event_name == 'push' || github.event.schedule == '37 6 * * *'
+        # Bei Merges; in geplanten Läufen ab 7 Uhr (Berlin) und von Hand mit
+        # "ankuendigen" für Beiträge, die heute erscheinen. Doppelt gepostet wird nie.
+        if: github.event_name == 'push' || github.event_name == 'schedule' || inputs.ankuendigen
         continue-on-error: true
         env:
           MASTODON_INSTANZ: ${{ secrets.MASTODON_INSTANZ }}
@@ -121,8 +128,11 @@ jobs:
           VORHER: ${{ github.event.before }}
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ "${{ github.event_name }}" = "schedule" ]; then
-            # Morgenlauf: vordatierte Beiträge, die heute erscheinen.
+          if [ "${{ github.event_name }}" != "push" ]; then
+            # Vordatierte Beiträge, die heute erscheinen - nicht vor 7 Uhr.
+            if [ "${{ github.event_name }}" = "schedule" ] && [ "$(TZ=Europe/Berlin date +%H)" -lt 7 ]; then
+              echo "Vor 7 Uhr, Ankündigungen folgen im nächsten Lauf."; exit 0
+            fi
             MODUS="--faellig"; : > .daten/neu.txt
           else
             MODUS=""
