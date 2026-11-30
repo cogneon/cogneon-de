@@ -330,3 +330,13 @@ def test_vordatierte_beitraege_erscheinen_erst_an_ihrem_tag(tmp_path, monkeypatc
     assert mastodon.faellige_dateien(tmp_path, dt.date(2026, 11, 30), zuordnung) == ["docs/blog/posts/2026/heute.md"]
     zuordnung.write_text('{"2026/11/30/heute/": "https://mastodon.social/@cogneon/1"}')
     assert mastodon.faellige_dateien(tmp_path, dt.date(2026, 11, 30), zuordnung) == []
+
+
+
+def test_newsletter_terminliste(tmp_path):
+    import newsletter
+    write(tmp_path / "docs/event/treff.md", "---\ntitle: Treff\nbeginn: 2026-12-03 10:00\nende: 2026-12-03 11:00\n"
+                                             "online: true\nhashtag: treff26\n---\nText\n")
+    write(tmp_path / "docs/event/alt.md", "---\ntitle: Alt\nbeginn: 2026-01-03 10:00\nende: 2026-01-03 11:00\n---\n")
+    assert newsletter.termine(tmp_path, dt.date(2026, 11, 30)) == \
+        "- **03.12.2026** – [Treff](/event/treff/), online (#treff26)"

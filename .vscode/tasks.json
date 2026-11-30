@@ -22,6 +22,14 @@
       "presentation": { "reveal": "always", "panel": "dedicated" }
     },
     {
+      // Kommende Termine als Liste für den Abschnitt "## Termine" im Newsletter.
+      "label": "Newsletter: Termine",
+      "type": "shell",
+      "command": "python3 scripts/newsletter.py",
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    },
+    {
       "label": "Übersetzungen prüfen",
       "type": "shell",
       "command": "python3 scripts/uebersetzung.py status",
