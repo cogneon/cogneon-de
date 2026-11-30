@@ -340,3 +340,9 @@ def test_newsletter_terminliste(tmp_path):
     write(tmp_path / "docs/event/alt.md", "---\ntitle: Alt\nbeginn: 2026-01-03 10:00\nende: 2026-01-03 11:00\n---\n")
     assert newsletter.termine(tmp_path, dt.date(2026, 11, 30)) == \
         "- **03.12.2026** – [Treff](/event/treff/), online (#treff26)"
+
+
+def test_newsletter_adresse():
+    import newsletter
+    assert newsletter.adresse("Wissen & KI: Was 2027 wichtig wird!") == "wissen-und-ki-was-2027-wichtig-wird"
+    assert newsletter.adresse("Größe übt Ökologie") == "groesse-uebt-oekologie"

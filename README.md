@@ -424,7 +424,10 @@ Abschnitt entfällt; der Build läuft weiter. Lokal testen ohne Netz:
 
 Jeder Newsletter ist ein Blogbeitrag in der Kategorie "Keep Calm & Learn On".
 
-1. **Anlegen:** Front Matter CMS > "Create content" > Vorlage **newsletter**.
+1. **Anlegen:** VS Code > Aufgabe **"Neuer Newsletter"**: Titel und
+   Versanddatum eingeben, die Datei entsteht im Jahresordner mit Vorlage und
+   aktueller Terminliste und öffnet sich. (Alternativ Front Matter CMS >
+   "New article from template" > Blog > Titel > newsletter.)
    Kategorie, Gruß und Aufbau sind vorbereitet. Cover im Feld "Cover" wählen
    (5 Grafiken unter `docs/assets/bilder/newsletter/`), thematische Tags setzen.
    Datum = Versandtag; vordatiert erscheint der Beitrag erst an dem Tag.
