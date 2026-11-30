@@ -22,6 +22,7 @@ Stand: Aufbau und Test. Die Live-Website läuft weiter auf WordPress, bis der Um
 | `scripts/build_htaccess.py` | erzeugt `site/.htaccess`: Weiterleitungen aus `migration/redirects*.map` und Server-Regeln |
 | `scripts/wp_export.py` | wiederholbarer Export aus WordPress |
 | `scripts/check_urls.py` | prüft, ob alle alten URLs erreichbar bleiben |
+| `scripts/newsletter.py` | Newsletter: Terminliste und HTML für LinkedIn/Ionos |
 | `scripts/build_social.py` | Vorschaubilder und Beschreibungen fürs Teilen (`docs/assets/social/`) |
 | `scripts/mastodon.py` | kündigt neue Beiträge und Termine auf Mastodon an (im Deploy) |
 | `scripts/check_umzug.py` | spielt die Weiterleitungen der `.htaccess` gegen `site/` durch: alte WordPress-Adressen und interne Links, Bericht `migration/umzug-check.md` |
@@ -418,6 +419,25 @@ also jede Nacht und bei jedem Merge neu. Von Hand gepflegt wird nur
 Ist der Feed beim Bauen nicht erreichbar, bleibt der letzte Stand bzw. der
 Abschnitt entfällt; der Build läuft weiter. Lokal testen ohne Netz:
 `python3 scripts/build_data.py --podcast-feed tests/daten/podcast-feed.xml`.
+
+## Newsletter "Keep Calm & Learn On"
+
+Jeder Newsletter ist ein Blogbeitrag in der Kategorie "Keep Calm & Learn On".
+
+1. **Anlegen:** Front Matter CMS > "Create content" > Vorlage **newsletter**.
+   Kategorie, Gruß und Aufbau sind vorbereitet. Cover im Feld "Cover" wählen
+   (5 Grafiken unter `docs/assets/bilder/newsletter/`), thematische Tags setzen.
+   Datum = Versandtag; vordatiert erscheint der Beitrag erst an dem Tag.
+2. **Termine:** VS Code > Aufgabe "Newsletter: Termine" gibt die kommenden
+   Termine als fertige Liste aus; unter "## Termine" einfügen.
+3. **Veröffentlichen:** committen, PR, mergen. Der Beitrag wird auf Mastodon
+   und Bluesky angekündigt.
+4. **LinkedIn und Ionos:** Newsletter-Datei in VS Code öffnen, Aufgabe
+   "Newsletter: HTML erzeugen". Sie schreibt `newsletter-export/<slug>.html`
+   und öffnet sie im Browser. LinkedIn: dort alles markieren, kopieren,
+   einfügen. Ionos: die Datei im Editor öffnen, Quelltext in den HTML-Baustein.
+   Alle Links und Bilder zeigen auf cogneon.de; Bilder erscheinen erst nach
+   dem Veröffentlichen. Ein Hinweis warnt vor Tracking-Links aus alten Mailings.
 
 ## Teilen in sozialen Netzwerken
 

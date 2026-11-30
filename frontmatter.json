@@ -9,7 +9,8 @@
       "title": "Blog",
       "path": "[[workspace]]/docs/blog/posts",
       "contentTypes": [
-        "blogbeitrag"
+        "blogbeitrag",
+        "newsletter"
       ],
       "filePrefix": null
     },
@@ -288,6 +289,116 @@
           "title": "Bild steht schon im Text",
           "name": "bild_im_text",
           "type": "boolean"
+        }
+      ],
+      "filePrefix": null
+    },
+    {
+      "name": "newsletter",
+      "previewPath": null,
+      "fields": [
+        {
+          "title": "Titel",
+          "name": "title",
+          "type": "string",
+          "single": true,
+          "required": true
+        },
+        {
+          "title": "Hashtag / Kurzlink (z.B. loscon27 -> cogneon.de/loscon27)",
+          "name": "hashtag",
+          "type": "string"
+        },
+        {
+          "title": "Datum",
+          "name": "date",
+          "type": "fields",
+          "fields": [
+            {
+              "title": "Erstellt",
+              "name": "created",
+              "type": "datetime",
+              "dateFormat": "yyyy-MM-dd",
+              "default": "{{now}}"
+            },
+            {
+              "title": "Aktualisiert",
+              "name": "updated",
+              "type": "datetime",
+              "dateFormat": "yyyy-MM-dd"
+            }
+          ]
+        },
+        {
+          "title": "Adresse (Slug)",
+          "name": "slug",
+          "type": "slug",
+          "editable": true
+        },
+        {
+          "title": "Beschreibung",
+          "name": "description",
+          "type": "string"
+        },
+        {
+          "title": "Autor:innen",
+          "name": "authors",
+          "type": "choice",
+          "multiple": true,
+          "choices": [
+            "simon-dueckert",
+            "benedikt-scheerer",
+            "silvia-roderus",
+            "cogneon"
+          ],
+          "default": [
+            "simon-dueckert"
+          ]
+        },
+        {
+          "title": "Kategorien",
+          "name": "categories",
+          "type": "categories",
+          "default": [
+            "Keep Calm & Learn On"
+          ]
+        },
+        {
+          "title": "Schlagworte (CamelCase, z.B. GenerativeKI)",
+          "name": "tags",
+          "type": "tags"
+        },
+        {
+          "title": "Cover (Keep Calm & Learn On)",
+          "name": "bild",
+          "type": "choice",
+          "choices": [
+            "assets/bilder/newsletter/kclo-wissenslandkarte.png",
+            "assets/bilder/newsletter/kclo-eule.png",
+            "assets/bilder/newsletter/kclo-lego-kompass.png",
+            "assets/bilder/newsletter/kclo-roboter.png",
+            "assets/bilder/newsletter/kclo-eisberg.png"
+          ],
+          "default": "assets/bilder/newsletter/kclo-wissenslandkarte.png"
+        },
+        {
+          "title": "Beitragsbild: Beschreibung",
+          "name": "bild_alt",
+          "type": "string"
+        },
+        {
+          "title": "Bild steht schon im Text",
+          "name": "bild_im_text",
+          "type": "boolean"
+        },
+        {
+          "title": "Sprache (nur wenn Englisch)",
+          "name": "sprache",
+          "type": "choice",
+          "choices": [
+            "",
+            "en"
+          ]
         }
       ],
       "filePrefix": null
