@@ -45,7 +45,7 @@ tuerchen:
     impuls: Was sind für dich die wichtigsten Methoden und Tools zum Teilen von Wissen? Teile sie mit deinem Netzwerk und erfahre etwas über die Favoriten der Netzwerk-Partner:innen.
   - tag: 3
     typ: Wiki
-    titel: Wikipedia: Wissen mit der Welt teilen
+    titel: "Wikipedia: Wissen mit der Welt teilen"
     link: https://de.wikipedia.org/wiki/Wissensmanagement
     von: Wikipedia
     warum: Fragt man, wer schon in der Wikipedia gelesen hat, gehen alle Hände hoch. Fragt man nach aktiven Beiträgen zum Inhalt bleiben fast alle Hände unten. Dabei ist es sehr leicht, Wissen in Wikipedia zu dokumentieren.
@@ -56,7 +56,7 @@ tuerchen:
     link: https://cloud.cogneon.de/s/8RpB7PdCdcg4yYG
     von: Common Craft Show 
     warum: Twitter war ein genialer Ort, um kleine Wissens-Nuggets und Learnings mit dem Netzwerk zu teilen. Auf dem dezentralen Netzwerk Mastodon geht das genau so einfach.
-    impuls: Lege dir ein Konto auf Mastodon an (z.B. unter mastodon.social oder colearn.social) und teile dein Wissen dort z.B. mit dem Hashtag #TIL (Today I Learned).
+    impuls: "Lege dir ein Konto auf Mastodon an (z.B. unter mastodon.social oder colearn.social) und teile dein Wissen dort z.B. mit dem Hashtag #TIL (Today I Learned)."
   - tag: 5
     typ: Methode
     titel: Wissenslandkarten als Basis für die Wissenssicherung
