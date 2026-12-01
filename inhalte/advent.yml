@@ -37,47 +37,47 @@ tuerchen:
     warum: Das Video zeigt eine ironische Sicht auf Wissensmanagement in Organisationen ... oft gar nicht so weit von der Realität entfernt!
     impuls: Wie erklärst du Wissensmanagement in 2-3 Sätzen? Schreibe in der Community oder sozialen Netzwerken und teile den Link zu diesem Adventskalender 🙏
   - tag: 2
-    typ:
-    titel:
-    link:
-    von:
-    warum:
-    impuls:
+    typ: Toolkit
+    titel: Das Knowledge Sharing Toolkit von KM4Dev
+    link: https://km4dev.org/ks-toolkit/
+    von: Knowledge Management for Development (KM4Dev)
+    warum: Die Toolbox mit Methoden und Tools zum Teilen von Wissen ist eine Evergreen in der Wissensmanagement-Landschaft. Sie enthält über 100 Methoden und über 30 Tool-Kategorien für das Teilen von Wissen.
+    impuls: Was sind für dich die wichtigsten Methoden und Tools zum Teilen von Wissen? Teile sie mit deinem Netzwerk und erfahre etwas über die Favoriten der Netzwerk-Partner:innen.
   - tag: 3
-    typ:
-    titel:
-    link:
-    von:
-    warum:
-    impuls:
+    typ: Wiki
+    titel: Wikipedia: Wissen mit der Welt teilen
+    link: https://de.wikipedia.org/wiki/Wissensmanagement
+    von: Wikipedia
+    warum: Fragt man, wer schon in der Wikipedia gelesen hat, gehen alle Hände hoch. Fragt man nach aktiven Beiträgen zum Inhalt bleiben fast alle Hände unten. Dabei ist es sehr leicht, Wissen in Wikipedia zu dokumentieren.
+    impuls: Wenn du noch kein Wikipedia-Konto hast, lege dir eines an. Suche dir eine Stelle auf der Seite zu Wissensmanagement, die du verbessern kannst und teile dein Wissen dort (mit Beleg, damit es nicht gleich gelöscht wird).
   - tag: 4
-    typ:
-    titel:
-    link:
-    von:
-    warum:
-    impuls:
+    typ: Video
+    titel: Wissen teilen mit Microblogs
+    link: https://cloud.cogneon.de/s/8RpB7PdCdcg4yYG
+    von: Common Craft Show 
+    warum: Twitter war ein genialer Ort, um kleine Wissens-Nuggets und Learnings mit dem Netzwerk zu teilen. Auf dem dezentralen Netzwerk Mastodon geht das genau so einfach.
+    impuls: Lege dir ein Konto auf Mastodon an (z.B. unter mastodon.social oder colearn.social) und teile dein Wissen dort z.B. mit dem Hashtag #TIL (Today I Learned).
   - tag: 5
-    typ:
-    titel:
-    link:
-    von:
-    warum:
-    impuls:
+    typ: Methode
+    titel: Wissenslandkarten als Basis für die Wissenssicherung
+    link: https://docs.freeplane.org/
+    von: Freeplane
+    warum: Um Wissen zu sichern, braucht es erstmal einen Überblick, welches Wissen überhaupt relevant und kritisch ist. Diese Übersicht kann mit einer Wissenslandkarte in Form einer Mindmap schnell hergestellt werdeen.
+    impuls: Wähle ein Mind-Map-Tool deiner Wahl (z.B. Freeplane, MindManager oder Markmap), erstelle deine persönliche Wissenslandkarte und poste einen Screenshot davon.
   - tag: 6
-    typ:
-    titel:
-    link:
-    von:
-    warum:
-    impuls:
+    typ: Werkzeug
+    titel: Wissenschaftliches Wissen sichern mit Referenzmanagern
+    link: https://www.zotero.org/
+    von: Zotero
+    warum: Um wissenschaftliche Artikel, Links, Podcasts etc. zu sichern, braucht es einen sog. Referenzmanager, der Links, Metadaten und Notizen speichert und abrufbar macht. Eine gute und kostenfreie Option dafür Zotero.
+    impuls: Lege dir ein kostenfreies Konto bei Zotero an, sammle deine Quellen, reichere sie mit Informationen an und greife darauf mit der App auf dem Smartphone bequem zu.
   - tag: 7
-    typ:
-    titel:
-    link:
-    von:
-    warum:
-    impuls:
+    typ: Werkzeug
+    titel: Obsidian als Second Brain nutzen
+    link: https://obsidian.md/
+    von: Obsidian
+    warum: Neben Onenote hat sich Obsidian in Organisationen als Werkzeug für ein persönliches Notizbuch, Memex oder 2nd Brain etabliert. Obsidian ist eine gute Basis für das persönliche Informations- und Wissensmanagement.
+    impuls: Lade dir Obsidian herunter und baue dir dein 2nd Brain auf. Daten musst du nicht in der Cloud speichern, sie können auch digital souverän auf dem eigenen Rechner gespeichert werden (an Backup denen - No Backup, No Mercy!).
   - tag: 8
     typ:
     titel:
