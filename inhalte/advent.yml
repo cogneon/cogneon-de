@@ -77,49 +77,49 @@ tuerchen:
     link: https://obsidian.md/
     von: Obsidian
     warum: Neben Onenote hat sich Obsidian in Organisationen als Werkzeug für ein persönliches Notizbuch, Memex oder 2nd Brain etabliert. Obsidian ist eine gute Basis für das persönliche Informations- und Wissensmanagement.
-    impuls: Lade dir Obsidian herunter und baue dir dein 2nd Brain auf. Daten musst du nicht in der Cloud speichern, sie können auch digital souverän auf dem eigenen Rechner gespeichert werden (an Backup denen - No Backup, No Mercy!).
+    impuls: Lade dir Obsidian herunter und baue dir dein 2nd Brain auf. Daten musst du nicht in der Cloud speichern, sie können auch digital souverän auf dem eigenen Rechner gespeichert werden (an Backup denken - No Backup, No Mercy!).
   - tag: 8
-    typ:
-    titel:
-    link:
-    von:
-    warum:
-    impuls:
+    typ: Video
+    titel: Herausforderungen auf dem Weg zur Lernenden Organisation
+    link: https://www.youtube.com/watch?v=K4T2KLqeaVo
+    von: cogneon
+    warum: Das Video ist zwar schon aus dem Jahr 2013 (eine Keynote auf dem IOM Summit in Frankfurt), ist aber sehr gut gealtert. Damals war Enterprise 2.0 der "latest hot shit" im Bereich Technik für Wissensmanagement, heute ist es generative KI.
+    impuls: Lade dir das Transkript des Vortrags herunter (z.B. mit MacWhisper oder OpenWhispr) und verwende es mit dem KI-Tool deiner Wahl, um KI in den Dreiklang des ganzheitlichen Wissensmanagements Mensch, Organisation und Technik zu deklinieren.
   - tag: 9
-    typ:
-    titel:
-    link:
-    von:
-    warum:
-    impuls:
+    typ: Methode
+    titel: Cultivating communities of practice - A quick start-up guide
+    link: https://www.wenger-trayner.com/wp-content/uploads/2022/06/2001-EWT-Quick-start-up-guide-English.pdf
+    von: Etienne Wenger
+    warum: Communities of Practice (Praxisgemeinschaften) sind eine der Evergreen-Methoden im Wissensmanagement. In der Hypertextorganisation von Nonaka bilden sie das zentrale Element des "knowledge layers".
+    impuls: Erkunde die Empfehlungen des start-up guides und überlege, wo du mit diesem Wissen bestehende Communities verbessern oder gar eine eigene Community gründen kannst.
   - tag: 10
-    typ:
-    titel:
-    link:
-    von:
-    warum:
-    impuls:
+    typ: Musik
+    titel: Knowledge Sharing is Power
+    link: https://podcasts.cogneon.io/@loa/episodes/ksib-knowledge-sharing-is-power-hip-hop-edition
+    von: Lyria 3
+    warum: Jede Bewegung braucht einen Song. Deswegen haben wir für die lernOS Bewegung mit KI einen Track erstellt, den man bei Veranstaltungen als Intro oder Outro verwenden kann und der im Text die Grundidee von lernOS transportiert.
+    impuls: Hört euch den Song gemeinsam an und hört in euch hinein, wozu euch der Text inspiriert.
   - tag: 11
-    typ:
-    titel:
-    link:
-    von:
-    warum:
-    impuls:
+    typ: Leitfaden
+    titel: Suri - Dein Lernbegleiter zum lernOS Expert Debriefing Leitfaden
+    link: https://expert-debriefing.lernos.org/de/
+    von: Simon Dückert
+    warum: Bücher "von Deckel zu Deckel" zu lesen ist und bleibt ein Weg, sich dokumentiertes Wissen zu erschließen. Generative KI erschließt uns aber auch weitere Wege, z.B. eine Kontextdatei, mit der ihr einen passenden Lernbegleiter zum Buch dazu bekommt.
+    impuls: Lade dir unter "Download" die Markdown-Datei zum Expert Debriefing Leitfaden herunter, lade sie ins KI-Tool deiner Wahl (z.B. Microsoft Copilot Chat) und schreibe "Hallo" in den Chat.
   - tag: 12
-    typ:
-    titel:
-    link:
-    von:
-    warum:
-    impuls:
+    typ: Zeitschrift
+    titel: Electronic Journal of Knowledge Management
+    link: https://academic-publishing.org/index.php/ejkm/issue/archive
+    von: acpi
+    warum: Viele der Wissensmanagement-Zeitschriften im regelmäßigen Ranking von Nick Bontis sind kostenpflichtig (und gar nicht mal so günstig). Nicht so das Electronic Journal of Knowledge Management. Das erscheint i.d.R. 2x pro Jahr und die Artikel stehen unter Creative Commons Lizenz.
+    impuls: Schaue dir die letzten Ausgaben an und wähle einen Artikel zu deinem wichtigsten Wissensmanagement-Thema aus.
   - tag: 13
-    typ:
-    titel:
-    link:
-    von:
-    warum:
-    impuls:
+    typ: Podcast
+    titel: 14 Jahre Wissensmanagement bei Schaeffler mit Paul Seren
+    link: https://podcasts.cogneon.io/@kclo/episodes/14-jahre-wissensmanagement-bei-schaeffler-mit-paul-seren
+    von: Simon Dückert
+    warum: Der Podcast gibt einen sehr guten Überblick über die Entwicklung des Wissensmanagements bei Schaeffler. Einzelne Methoden des Wisensmanagements werden oft nebeneinander gestellt, im Podcast verschmelzen sie zu einem in sich stimmigen Gesamtkonzept.
+    impuls: Überlege dir, wie das Wissensmanagement-Portfolio deiner Organisation aktuell ist und welche Elemente es ergänzen könnten.
   - tag: 14
     typ:
     titel:
