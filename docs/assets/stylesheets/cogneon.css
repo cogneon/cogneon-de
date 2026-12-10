@@ -1990,3 +1990,18 @@ ol.cg-schritte > li,
   .cg-flip__innen { transform: none !important; }
   .cg-flip__hinten { display: none; }
 }
+
+/* Unterschriftenliste der Charta (/4010km/) */
+.md-typeset ul.cg-charta-liste {
+  list-style: none;
+  margin-left: 0;
+  columns: 3 14rem;
+  column-gap: 1.5rem;
+}
+.md-typeset ul.cg-charta-liste li {
+  margin: 0 0 0.7rem;
+  break-inside: avoid;
+}
+.md-typeset ul.cg-charta-liste .cg-muted {
+  font-size: 0.75rem;
+}

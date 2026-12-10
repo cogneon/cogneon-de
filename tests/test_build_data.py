@@ -346,3 +346,87 @@ def test_newsletter_adresse():
     import newsletter
     assert newsletter.adresse("Wissen & KI: Was 2027 wichtig wird!") == "wissen-und-ki-was-2027-wichtig-wird"
     assert newsletter.adresse("Größe übt Ökologie") == "groesse-uebt-oekologie"
+
+
+# --- Charta-Unterschriften ----------------------------------------------------
+
+def test_charta_zeit_rechnet_nach_berlin_um():
+    assert build_data.charta_zeit("2026-11-11T08:52:00Z").strftime("%d.%m.%Y %H:%M") == "11.11.2026 09:52"
+    assert build_data.charta_zeit("2026-11-11 09:52").strftime("%H:%M") == "09:52"
+    assert build_data.charta_zeit("2026-07-01T10:00:00.123+00:00").strftime("%H:%M") == "12:00"
+    assert build_data.charta_zeit("") is None
+    assert build_data.charta_zeit("kein Datum") is None
+
+
+def test_charta_liste_sortiert_und_entfernt_doppelte():
+    d = build_data.charta_liste([
+        {"name": "Ada  Lovelace", "am": "2026-10-20 12:00"},
+        {"name": "Ada Lovelace", "am": "2026-10-21 12:00"},
+        {"name": "Grace Hopper", "am": "2026-11-01 08:00"},
+        {"name": " ", "am": "2026-11-02 08:00"},
+        {"name": "Ohne Datum", "am": None},
+    ])
+    assert d["anzahl"] == 2
+    assert [p["name"] for p in d["personen"]] == ["Grace Hopper", "Ada Lovelace"]
+    assert d["personen"][1]["datum"] == "20.10.2026"
+
+
+class _Antwort:
+    def __init__(self, daten):
+        self.daten = daten
+
+    def raise_for_status(self):
+        pass
+
+    def json(self):
+        return self.daten
+
+
+def test_charta_aus_seatable_liest_nur_namen_und_zeit(monkeypatch):
+    import requests
+    aufrufe = []
+
+    def get(url, headers=None, params=None, timeout=None):
+        aufrufe.append((url, headers, params))
+        if url.endswith("/app-access-token/"):
+            return _Antwort({"access_token": "abc", "dtable_uuid": "u1"})
+        if url.endswith("/metadata/"):
+            return _Antwort({"metadata": {"tables": [
+                {"name": "Andere", "columns": [{"name": "X"}]},
+                {"name": "Unterschriften", "columns": [{"name": "Vorname"}, {"name": "Nachname"},
+                                                       {"name": "E-Mail"}]}]}})
+        return _Antwort({"rows": [{"Vorname": "Ada", "Nachname": "Lovelace", "E-Mail": "ada@example.org",
+                                   "Unterschrieben am": "2026-12-01 10:00"}]})
+
+    monkeypatch.setattr(requests, "get", get)
+    zeilen = build_data.charta_aus_seatable("tok", "https://cloud.seatable.io/")
+    assert zeilen == [{"name": "Ada Lovelace", "am": "2026-12-01 10:00"}]
+    assert aufrufe[0][1]["Authorization"] == "Token tok"
+    assert aufrufe[2][2]["table_name"] == "Unterschriften"
+    assert "ada@example.org" not in json.dumps(zeilen)
+
+
+def test_build_charta_ohne_token_nimmt_stand(tmp_path, monkeypatch):
+    monkeypatch.delenv("SEATABLE_API_TOKEN", raising=False)
+    (tmp_path / "inhalte").mkdir()
+    (tmp_path / "inhalte" / "charta-stand.yml").write_text(
+        "unterschriften:\n- name: Ada Lovelace\n  am: 2026-10-20 12:00\n", encoding="utf-8")
+    daten, quelle = build_data.build_charta(tmp_path)
+    assert daten["anzahl"] == 1 and quelle.endswith("charta-stand.yml")
+
+
+def test_build_charta_faellt_bei_fehler_zurueck(tmp_path, monkeypatch, capsys):
+    monkeypatch.setenv("SEATABLE_API_TOKEN", "tok")
+
+    def kaputt(*a, **k):
+        raise RuntimeError("ada@example.org")
+
+    monkeypatch.setattr(build_data, "charta_aus_seatable", kaputt)
+    daten, quelle = build_data.build_charta(tmp_path)
+    assert daten["anzahl"] == 0 and quelle.endswith("charta-stand.yml")
+    assert "ada@example.org" not in capsys.readouterr().err
+
+
+def test_charta_liste_maskiert_html():
+    d = build_data.charta_liste([{"name": "Eve <script>x</script> & Co", "am": "2026-12-01 10:00"}])
+    assert d["personen"][0]["name"] == "Eve &lt;script&gt;x&lt;/script&gt; &amp; Co"
