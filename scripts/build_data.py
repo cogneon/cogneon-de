@@ -13,7 +13,9 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import html
 import json
+import os
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -818,6 +820,7 @@ def main() -> int:
     anzahl = build_tags(args.root)
     print(f"docs/tag/: {anzahl} Schlagwort-Seiten")
     schreibe_podcast(args.root, args.podcast_feed)
+    schreibe_charta(args.root)
     llms = args.root / "docs" / "llms.txt"
     llms.write_text(build_llms(args.root, today), encoding="utf-8")
     print(f"{llms.relative_to(args.root)}: geschrieben")
@@ -967,6 +970,125 @@ def schreibe_podcast(root: Path, quelle: str | None) -> None:
     print(f"{target.relative_to(root)}: {len(podcast['folgen'])} Folgen")
     for m in podcast["fehlend"]:
         print(f"Warnung: Podcast: angepinnte Folge nicht im Feed: {m}", file=sys.stderr)
+
+
+# --- Charta der Wissensrepublik: Unterschriften aus SeaTable -----------------
+#
+# Die Unterschriften sammelt ein SeaTable-Formular. Der Build holt Vorname,
+# Nachname und Zeitpunkt (nie die E-Mail) über die SeaTable-API und schreibt
+# overrides/partials/charta-daten.html, das overrides/charta.html unter die
+# Seite /4010km/ setzt. Ohne Token oder wenn SeaTable nicht antwortet, gilt
+# der Stand aus inhalte/charta-stand.yml; der Build scheitert nie daran.
+#
+# Secrets: SEATABLE_API_TOKEN (API-Token der Base, Leserecht genügt),
+# optional SEATABLE_SERVER (Standard https://cloud.seatable.io) und
+# SEATABLE_TABELLE (Standard: die erste Tabelle mit Vorname und Nachname).
+
+CHARTA_SPALTEN = ("Vorname", "Nachname")
+CHARTA_ZEIT = "Unterschrieben am"
+
+
+def charta_zeit(wert) -> dt.datetime | None:
+    """Zeitpunkt aus SeaTable lesen; mit Zeitzone nach Berliner Zeit umrechnen,
+    ohne Zeitzone als Berliner Zeit nehmen."""
+    if not wert:
+        return None
+    text = str(wert).strip().replace("Z", "+00:00")
+    for versuch in (text, text[:16], text[:10]):
+        try:
+            zeit = dt.datetime.fromisoformat(versuch)
+            break
+        except ValueError:
+            continue
+    else:
+        return None
+    berlin = ZoneInfo("Europe/Berlin")
+    if zeit.tzinfo is None:
+        return zeit.replace(tzinfo=berlin)
+    return zeit.astimezone(berlin)
+
+
+def charta_liste(eintraege: list[dict]) -> dict:
+    """Aus Einträgen {name, am} die Daten für die Vorlage bauen: neueste zuerst,
+    doppelte Namen nur einmal (der früheste zählt)."""
+    erste: dict[str, tuple[dt.datetime, str]] = {}
+    for e in eintraege:
+        name = " ".join(str(e.get("name") or "").split())
+        zeit = charta_zeit(e.get("am"))
+        if not name or zeit is None:
+            continue
+        schluessel = name.casefold()
+        if schluessel not in erste or zeit < erste[schluessel][0]:
+            erste[schluessel] = (zeit, name)
+    reihe = sorted(erste.values(), key=lambda z: z[0], reverse=True)
+    return {
+        "anzahl": len(reihe),
+        # Namen kommen aus einem öffentlichen Formular: maskieren, die Vorlage
+        # gibt sie unverändert aus.
+        "personen": [{"name": html.escape(n), "datum": z.strftime("%d.%m.%Y"), "uhrzeit": z.strftime("%H:%M")}
+                     for z, n in reihe],
+    }
+
+
+def charta_aus_seatable(token: str, server: str, tabelle: str | None = None) -> list[dict]:
+    import requests
+    server = server.rstrip("/")
+    zugang = requests.get(f"{server}/api/v2.1/dtable/app-access-token/",
+                          headers={"Authorization": f"Token {token}"}, timeout=20)
+    zugang.raise_for_status()
+    z = zugang.json()
+    basis = f"{server}/api-gateway/api/v2/dtables/{z['dtable_uuid']}"
+    kopf = {"Authorization": f"Bearer {z['access_token']}", "Accept": "application/json"}
+    meta = requests.get(f"{basis}/metadata/", headers=kopf, timeout=20)
+    meta.raise_for_status()
+    tabellen = meta.json()["metadata"]["tables"]
+    if tabelle:
+        passend = [t for t in tabellen if t["name"] == tabelle]
+    else:
+        passend = [t for t in tabellen
+                   if set(CHARTA_SPALTEN) <= {c["name"] for c in t.get("columns", [])}]
+    if not passend:
+        raise ValueError(f"keine Tabelle mit den Spalten {', '.join(CHARTA_SPALTEN)} gefunden")
+    name = passend[0]["name"]
+    zeilen, start = [], 0
+    while True:
+        antwort = requests.get(f"{basis}/rows/", headers=kopf, timeout=30,
+                               params={"table_name": name, "start": start, "limit": 1000,
+                                       "convert_keys": "true"})
+        antwort.raise_for_status()
+        teil = antwort.json().get("rows", [])
+        zeilen += teil
+        if len(teil) < 1000:
+            break
+        start += 1000
+    return [{"name": f"{r.get('Vorname') or ''} {r.get('Nachname') or ''}",
+             "am": r.get(CHARTA_ZEIT) or r.get("_ctime")} for r in zeilen]
+
+
+def build_charta(root: Path) -> tuple[dict, str]:
+    token = os.environ.get("SEATABLE_API_TOKEN", "").strip()
+    if token:
+        try:
+            eintraege = charta_aus_seatable(
+                token, os.environ.get("SEATABLE_SERVER") or "https://cloud.seatable.io",
+                os.environ.get("SEATABLE_TABELLE") or None)
+            return charta_liste(eintraege), "SeaTable"
+        except Exception as fehler:   # noqa: BLE001 - der Build soll an SeaTable nicht scheitern
+            # Nur die Fehlerart ausgeben: Antworten von SeaTable könnten E-Mail-Adressen enthalten.
+            print(f"Warnung: Charta-Unterschriften nicht aus SeaTable gelesen "
+                  f"({type(fehler).__name__}); letzter Stand aus inhalte/charta-stand.yml", file=sys.stderr)
+    stand = root / "inhalte" / "charta-stand.yml"
+    daten = yaml.safe_load(stand.read_text(encoding="utf-8")) if stand.exists() else {}
+    return charta_liste((daten or {}).get("unterschriften") or []), "inhalte/charta-stand.yml"
+
+
+def schreibe_charta(root: Path) -> None:
+    charta, quelle = build_charta(root)
+    target = root / "overrides" / "partials" / "charta-daten.html"
+    target.write_text(
+        "{#- Erzeugt von scripts/build_data.py - nicht von Hand ändern. -#}\n"
+        "{% set charta = " + json.dumps(charta, ensure_ascii=False) + " %}\n", encoding="utf-8")
+    print(f"{target.relative_to(root)}: {charta['anzahl']} Unterschriften (Quelle: {quelle})")
 
 
 if __name__ == "__main__":
