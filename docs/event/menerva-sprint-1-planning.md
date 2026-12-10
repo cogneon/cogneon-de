@@ -8,12 +8,11 @@ anmeldung: https://events.teams.microsoft.com/event/17d25db4-37f7-4040-8d12-0e0e
 kategorien:
 - Menerva
 bild: assets/bilder/menerva/menerva-programm-wissensrepublik-2036.jpg
+bild_alt: "Menerva-Programm: 40 Jahre Wissensmanagement. 10 Jahre bis 2036."
 mastodon: https://mastodon.social/@cogneon/117762390279383799
 ---
 
 # Menerva Sprint 1 Planning
-
-![Menerva-Programm: 40 Jahre Wissensmanagement. 10 Jahre bis 2036.](/assets/bilder/menerva/menerva-programm-wissensrepublik-2036.jpg)
 
 Am 1. Januar 2027 startet der erste Sprint des [Menerva-Programms](/4010km/). Im Sprint Planning legen wir fest, welche Maßnahmen in diesem Sprint laufen, was sie zu erreichen versuchen und wer dabei in welcher Rolle mitgestalten möchte. Außerdem nutzen wir den Sprint 1, um die Infrastruktur für Kommunikation, Dokumentation und Koordination in Menerva aufzubauen.
 
