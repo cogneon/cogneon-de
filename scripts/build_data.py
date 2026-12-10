@@ -858,7 +858,7 @@ def bsky_teile(url: str) -> dict | None:
 
 
 def build_kommentare(root: Path) -> tuple[dict, list[str]]:
-    """Welcher Blogbeitrag zu welchem Mastodon- bzw. Bluesky-Post gehört: aus
+    """Welcher Blogbeitrag oder Termin zu welchem Mastodon- bzw. Bluesky-Post gehört: aus
     .daten/mastodon.json und .daten/bluesky.json (vom Bot, Branch daten/mastodon)
     und den Feldern mastodon und bluesky im Front Matter (haben Vorrang).
     Dazu inhalte/kommentare.yml (ausblenden)."""
@@ -876,6 +876,12 @@ def build_kommentare(root: Path) -> tuple[dict, list[str]]:
         for netz, (zuordnung, _) in quellen.items():
             if meta.get(netz):
                 zuordnung[p["url"]] = str(meta[netz])
+    # Termine: Adresse event/<slug>/; Felder mastodon/bluesky wie bei Beiträgen.
+    for datei in sorted((root / "docs" / "event").glob("*.md")):
+        meta = frontmatter(datei)
+        for netz, (zuordnung, _) in quellen.items():
+            if meta.get(netz):
+                zuordnung[f"event/{datei.stem}/"] = str(meta[netz])
     beitraege: dict[str, dict] = {}
     for netz, (zuordnung, zerlegen) in quellen.items():
         for url, adresse in sorted(zuordnung.items()):

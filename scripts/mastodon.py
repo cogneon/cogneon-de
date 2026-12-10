@@ -15,7 +15,7 @@ Sicherungen:
   - mehr als 3 neue Einträge auf einmal (z.B. ein Import): nichts posten
   - steht der Link schon in einem der letzten 40 eigenen Toots: nicht nochmal
 
-Mit --zuordnung schreibt es für Blogbeiträge Beitrag -> Toot in eine JSON-Datei.
+Mit --zuordnung schreibt es für Blogbeiträge und Termine Seite -> Toot in eine JSON-Datei.
 Daraus zeigt die Beitragsseite den Kommentarbereich (Antworten auf den Toot).
 
     git diff --name-only --diff-filter=A <vorher> HEAD | python3 scripts/mastodon.py
@@ -66,7 +66,7 @@ def ankuendigungen(root: Path, neue_dateien: list[str], heute: dt.date) -> tuple
             hinweise.append(f"übersprungen (vorbei): {rel}")
             continue
         wann = " · ".join(x for x in (e["datum"], e["ort"]) if x)
-        toots.append({"url": basis + e["url"],
+        toots.append({"url": basis + e["url"], "seite": e["url"],
                       "text": f"Neuer Termin auf cogneon.de: {e['titel']} ({wann})\n\n{basis + e['url']}"})
     # Entwürfe und Dateien ohne Titel tauchen oben nicht auf.
     bekannt = {t["url"] for t in toots}
