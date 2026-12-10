@@ -8,6 +8,7 @@ anmeldung: https://events.teams.microsoft.com/event/17d25db4-37f7-4040-8d12-0e0e
 kategorien:
 - Menerva
 bild: wp-content/uploads/2026/10/menerva36-key-visual-1280x720-1.png
+mastodon: https://mastodon.social/@cogneon/117762390279383799
 ---
 
 # Menerva Sprint 1 Planning

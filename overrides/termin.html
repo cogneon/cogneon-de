@@ -74,6 +74,7 @@
       {% if page.url in daten.termine.anmeldung %}<a class="cg-button" href="{{ daten.termine.anmeldung[page.url] }}">Jetzt anmelden</a>{% endif %}
       <a class="cg-link" href="{{ 'events/' | url }}">Alle Termine</a>
     </div>
+    {% include "partials/kommentare.html" %}
   </article>
 </div>
 {% endblock %}
