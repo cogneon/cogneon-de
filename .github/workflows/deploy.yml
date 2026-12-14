@@ -58,7 +58,10 @@ jobs:
               git show "FETCH_HEAD:$f" > ".daten/$f" 2>/dev/null || rm -f ".daten/$f"
             done
           fi
-      - run: python scripts/build_data.py
+      - name: Daten für die Seiten erzeugen
+        run: python scripts/build_data.py
+        env:
+          SEATABLE_API_TOKEN: ${{ secrets.SEATABLE_API_TOKEN }}
       - name: Vorschaubilder für soziale Netzwerke
         run: python scripts/build_social.py
       - run: zensical build

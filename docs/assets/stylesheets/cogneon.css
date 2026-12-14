@@ -1851,3 +1851,157 @@ ol.cg-schritte > li,
   white-space: nowrap;
   border: 0;
 }
+
+/* Charta der Wissensrepublik: Grundsätze als Wendekarten (/4010km/).
+   Raster mit 6 Spalten: Karten belegen 2, die schwarze Aufforderung 4.
+   Vorderseite Grundsatz, Rückseite Text. Umdrehen per Maus, Tippen oder
+   Tastatur (Enter/Leertaste), siehe charta.js. */
+.cg-charta {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1rem;
+  margin: 1.5rem 0 0.5rem;
+}
+.cg-flip {
+  grid-column: span 2;
+  aspect-ratio: 4 / 5;
+}
+.cg-charta__cta {
+  grid-column: span 4;
+}
+.cg-flip {
+  perspective: 1200px;
+  cursor: pointer;
+  border-radius: var(--cg-radius);
+}
+.cg-flip:focus-visible {
+  outline: 3px solid var(--cg-orange);
+  outline-offset: 3px;
+}
+.cg-flip__innen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s ease;
+  transform-style: preserve-3d;
+}
+.cg-flip.ist-gedreht .cg-flip__innen {
+  transform: rotateY(180deg);
+}
+@media (hover: hover) {
+  .cg-flip:hover .cg-flip__innen {
+    transform: rotateY(180deg);
+  }
+}
+.cg-flip__vorne,
+.cg-flip__hinten {
+  position: absolute;
+  inset: 0;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  border-radius: var(--cg-radius);
+  color: #ffffff;
+  background: var(--karte);
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.cg-flip__vorne {
+  justify-content: space-between;
+}
+.cg-flip__hinten {
+  transform: rotateY(180deg);
+  justify-content: center;
+}
+.cg-flip__nr {
+  font-family: var(--cg-font-kopf);
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.cg-flip__emoji {
+  position: absolute;
+  top: 1rem;
+  right: 1.2rem;
+  font-size: 2rem;
+  line-height: 1;
+}
+.md-typeset .cg-flip__vorne h3 {
+  color: #ffffff;
+  font-size: 1.15rem;
+  line-height: 1.25;
+  margin: 0;
+}
+.md-typeset .cg-flip__hinten p {
+  font-size: 0.74rem;
+  line-height: 1.4;
+  margin: 0;
+}
+.cg-flip--1 { --karte: #b7322c; }
+.cg-flip--2 { --karte: #b34700; }
+.cg-flip--3 { --karte: #1565a8; }
+.cg-flip--4 { --karte: #2e7d32; }
+.cg-flip--5 { --karte: #6a3d9a; }
+.cg-flip--6 { --karte: #00796b; }
+.cg-flip--7 { --karte: #9c2f6b; }
+.cg-charta__cta {
+  background: #000000;
+  color: #ffffff;
+  border-radius: var(--cg-radius);
+  padding: 1.4rem 1.6rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.md-typeset .cg-charta__cta p {
+  margin: 0 0 0.8rem;
+  color: #ffffff;
+}
+.md-typeset .cg-charta__cta p:last-child {
+  margin-bottom: 0;
+}
+.md-typeset .cg-charta__cta-kopf {
+  font-family: var(--cg-font-kopf);
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.md-typeset .cg-charta__hinweis {
+  font-size: 0.75rem;
+  color: var(--cg-fg-muted);
+}
+@media (max-width: 52rem) {
+  .cg-charta {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .cg-flip { grid-column: span 1; aspect-ratio: 5 / 4; }
+  .cg-charta__cta { grid-column: span 2; }
+}
+@media (max-width: 32rem) {
+  .cg-charta { grid-template-columns: 1fr; }
+  .cg-flip, .cg-charta__cta { grid-column: span 1; }
+  .cg-flip { aspect-ratio: 5 / 4; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cg-flip__innen { transition: none; }
+}
+@media print {
+  .cg-flip__innen { transform: none !important; }
+  .cg-flip__hinten { display: none; }
+}
+
+/* Unterschriftenliste der Charta (/4010km/) */
+.md-typeset ul.cg-charta-liste {
+  list-style: none;
+  margin-left: 0;
+  columns: 3 14rem;
+  column-gap: 1.5rem;
+}
+.md-typeset ul.cg-charta-liste li {
+  margin: 0 0 0.7rem;
+  break-inside: avoid;
+}
+.md-typeset ul.cg-charta-liste .cg-muted {
+  font-size: 0.75rem;
+}

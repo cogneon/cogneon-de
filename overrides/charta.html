@@ -1,0 +1,21 @@
+{#-
+  Menerva-Seite /4010km/: Inhalt aus docs/4010km.md, darunter die Liste der
+  Unterschriften zur Charta der Wissensrepublik. Die Liste schreibt
+  scripts/build_data.py bei jedem Build aus SeaTable nach
+  partials/charta-daten.html (Ersatz: inhalte/charta-stand.yml).
+-#}
+{% extends "main.html" %}
+{% block content %}
+  {{ super() }}
+  {% import "partials/charta-daten.html" as cd %}
+  {% set c = cd.charta %}
+  {% if c and c.anzahl %}
+  <h2 id="unterschriften">Diese Personen haben die Charta der Wissensrepublik schon unterzeichnet 🧡</h2>
+  <p><strong>{{ c.anzahl }}</strong> Unterschriften</p>
+  <ul class="cg-charta-liste">
+    {% for p in c.personen %}
+    <li><strong>{{ p.name }}</strong><br><span class="cg-muted">hat am {{ p.datum }} um {{ p.uhrzeit }} Uhr unterschrieben</span></li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+{% endblock %}
