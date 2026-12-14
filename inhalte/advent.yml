@@ -121,33 +121,33 @@ tuerchen:
     warum: Der Podcast gibt einen sehr guten Überblick über die Entwicklung des Wissensmanagements bei Schaeffler. Einzelne Methoden des Wisensmanagements werden oft nebeneinander gestellt, im Podcast verschmelzen sie zu einem in sich stimmigen Gesamtkonzept.
     impuls: Überlege dir, wie das Wissensmanagement-Portfolio deiner Organisation aktuell ist und welche Elemente es ergänzen könnten.
   - tag: 14
-    typ:
-    titel:
-    link:
-    von:
-    warum:
-    impuls:
+    typ: Wissenslandkarte
+    titel: Knowledge Management Island
+    link: https://www.stratactical.com/KM-Map.pdf
+    von: John Hovell
+    warum: Eines der großen Probleme von Wissensmanagement ist, dass es interdisziplinär ist und nicht nur in Führung, IT oder HR verankert werden kann. Damit hat es keine natürliche "Heimat", sondern viele. Das zeigt die KM Island von John eindrücklich.
+    impuls: Überlege, auf welchem Teil der "Insel" du aktiv bist und baue aktiv Brücken zu anderen "Inselbewohner:innen"
   - tag: 15
-    typ:
-    titel:
-    link:
-    von:
-    warum:
-    impuls:
+    typ: Standard
+    titel: ISO 30401 - What does it mean for KM Professionals
+    link: https://www.iskosg.org/storage/25622/019fd0d6-77bc-72df-aea6-5c18f3bdb216/isko_sg_iso_30401_jan_2019.pdf
+    von: Patrick Lambe
+    warum: Seit 2018 haben wir im Wissensmanagement einen internationalen Standard. Doch leider ist der in der Praxis häufig unbekannt und es wird "sub-standard" gearbeitet.
+    impuls: Schaue dir die Präsentation zu Geschichte und Inhalt der ISO 30401 von Patrick an und überlege, wie du ihn in deiner Organisation platzieren kannst.
   - tag: 16
-    typ:
-    titel:
-    link:
-    von:
-    warum:
-    impuls:
+    typ: Video
+    titel: Bring on the learning revolution!
+    link: https://www.youtube.com/watch?v=kFMZrEABdw4
+    von: Ken Robinson (TED Talk)
+    warum: Viele Leute denken bei Lernen sofort an den Klassenraum - sowohl in der Schule, als auch der Trainingsraum in Organisationen. Ken spricht im TED Talk darüber, warum das viel zu kurz greift.
+    impuls: Überlege dir, wie du in deiner Organisation eine ganzheitlichere Sicht auf Lernen - formell und informell - etablieren kannst (Tipp: die ISO 30437 kann helfen).
   - tag: 17
-    typ:
-    titel:
-    link:
-    von:
-    warum:
-    impuls:
+    typ: Video
+    titel: Group Collaboration Barcamp
+    link: https://www.youtube.com/watch?v=A5l9Bk2GULg
+    von: Volkswagen
+    warum: Barcamps gibt es mittlerweile seit über 20 Jahren und sie sind eine etablierte Methode des Peer Learnings. Doch leider sind sie in vielen Organisationen immer noch unbekannt.
+    impuls: Überlege, ob ein Barcamp in deiner Organisation eine sinnvolle Ergänzung des Lern-Portfolios ist.
   - tag: 18
     typ:
     titel:
